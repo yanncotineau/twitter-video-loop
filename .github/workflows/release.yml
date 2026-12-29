@@ -1,0 +1,57 @@
+# Packages the extension. On main, also publishes a GitHub release for the
+# version in manifest.json, unless that version is already released.
+name: Release
+
+on:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the version and its release notes
+        id: version
+        run: |
+          version=$(jq -er .version manifest.json)
+          # The changelog section of this version, without its heading.
+          awk -v version="$version" '
+            /^## / { found = ($2 == version); if (found) print "Released on " $4 "."; next }
+            found
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+          cat notes.md
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "zip=twitter-video-loop-$version.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Package the extension
+        env:
+          ZIP: ${{ steps.version.outputs.zip }}
+        run: |
+          git archive --output "$ZIP" HEAD -- . ':!.github' ':!.gitignore' ':!README.md' ':!docs' ':!scripts'
+          unzip -l "$ZIP"
+
+      - name: Publish the release
+        if: github.ref == 'refs/heads/main'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          ZIP: ${{ steps.version.outputs.zip }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::notice::$TAG is already released"
+          else
+            gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
+          fi

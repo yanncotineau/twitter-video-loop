@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/inter/index.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        grid-template-columns: repeat(6, 88px) 480px;
+        /* The first two rows are as tall as a video, and so are the last two. */
+        grid-template-rows: 166px 88px 166px 88px;
+        gap: 16px;
+        width: max-content;
+        padding: 32px;
+        background: #06090a;
+        color: #e7e9ea;
+        font: 15px/22px "Inter Variable", sans-serif;
+      }
+      svg {
+        display: block;
+        flex: none;
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+
+      /* Every card: same padding, content on the left. */
+      .card {
+        display: flex;
+        padding: 0 24px;
+        border: 1px solid #343a3f;
+        border-radius: 20px;
+        background: #111518;
+      }
+      .stack {
+        flex-direction: column;
+        justify-content: center;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: 17px;
+        line-height: 22px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+      p {
+        color: #a5abb1;
+      }
+
+      .intro {
+        grid-column: span 4;
+        gap: 14px;
+      }
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .title img {
+        width: 36px;
+        height: 36px;
+        object-view-box: inset(17.5%);
+        mix-blend-mode: lighten; /* hides the icon's dark square */
+      }
+
+      .version {
+        grid-column: span 2;
+        gap: 9px;
+        border: 0;
+        background: #1d9bf0;
+        color: #fff;
+      }
+      .version strong {
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .version p {
+        color: inherit;
+        font-weight: 500;
+      }
+
+      .feature {
+        grid-column: span 2;
+        align-items: center;
+        gap: 12px;
+        padding: 0 16px;
+      }
+      .feature svg {
+        width: 22px;
+        height: 22px;
+        color: #1d9bf0;
+      }
+      .feature h2 {
+        font-size: 13.5px;
+        line-height: 18px;
+        white-space: nowrap;
+      }
+
+      .placement {
+        grid-column: span 6;
+        align-items: center;
+        justify-content: space-between;
+      }
+      /* A stretch of the control bar, fading out on both sides. */
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        width: 380px;
+        height: 80px;
+        margin-right: -24px;
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent 4%, #000 40% 60%, transparent 96%);
+      }
+      .bar b {
+        width: 72px;
+        font-size: 16px;
+        font-weight: 500;
+        text-align: right;
+        white-space: nowrap;
+      }
+      /* Same look as in the popup, blue icon aside. The shadows are the
+         places it just left. */
+      .moving {
+        position: relative;
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        margin: 0 -6px 0 22px;
+        border-radius: 13px;
+        background: #3b4044;
+        box-shadow:
+          -12px 0 #2a2e32,
+          -24px 0 #202428,
+          -36px 0 #181c1f;
+        color: #1d9bf0;
+      }
+      .cursor {
+        position: absolute;
+        top: 25px;
+        left: 20px;
+        fill: #fff;
+        stroke: #111518;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+      /* Speed lines behind the cursor. */
+      .moving::before,
+      .moving::after {
+        content: "";
+        position: absolute;
+        top: 36px;
+        right: 23px;
+        width: 50px;
+        height: 2px;
+        border-radius: 1px;
+        background: linear-gradient(90deg, transparent, #fff);
+      }
+      .moving::after {
+        top: 41px;
+        width: 32px;
+      }
+
+      .github {
+        grid-column: span 6;
+        align-items: center;
+        gap: 14px;
+      }
+      .github svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      .github p {
+        margin-left: auto;
+      }
+
+      .videos {
+        display: grid;
+        grid-area: 1 / 7 / 5 / 8;
+        gap: 16px;
+      }
+      figure {
+        position: relative;
+        height: 270px;
+        overflow: hidden;
+        border: 1px solid #343a3f;
+        border-radius: 20px;
+      }
+      figure img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      figcaption {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: rgb(6 9 10 / 0.7);
+        color: #fff;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="card stack intro">
+      <div class="title">
+        <img src="../icons/icon128.png" alt="" />
+        <h1>Twitter Video Loop</h1>
+      </div>
+      <p>Adds a loop button to X/Twitter videos and<br />lets you loop them by default.</p>
+    </section>
+
+    <section class="card stack version">
+      <p>Latest version</p>
+      <strong id="version"></strong>
+      <p id="date"></p>
+    </section>
+
+    <section class="card feature">
+      <span data-icon="loop"></span>
+      <h2>You can loop every<br />video by default</h2>
+    </section>
+    <section class="card feature">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></svg>
+      <h2>Works in<br />every language</h2>
+    </section>
+    <section class="card feature">
+      <span data-icon="pip"></span>
+      <h2>It even works in<br />picture-in-picture!</h2>
+    </section>
+
+    <section class="card placement">
+      <h2>Drag the button<br />where you want it!</h2>
+      <div class="bar">
+        <b>/ 0:30</b>
+        <span data-icon="volume"></span>
+        <div class="moving">
+          <span data-icon="loop"></span>
+          <svg class="cursor" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.2 2.9 6.5 3.2-1.4-2.9-6.4H19z" /></svg>
+        </div>
+        <span data-icon="settings"></span>
+        <span data-icon="pip"></span>
+        <span data-icon="fullscreen"></span>
+      </div>
+    </section>
+
+    <section class="card github">
+      <span data-icon="github"></span>
+      <h2>This project is open source!</h2>
+      <p>yanncotineau/twitter-video-loop</p>
+    </section>
+
+    <div class="videos">
+      <figure><img id="off" alt="" /><figcaption>Loop off</figcaption></figure>
+      <figure><img id="on" alt="" /><figcaption>Loop on</figcaption></figure>
+    </div>
+  </body>
+</html>

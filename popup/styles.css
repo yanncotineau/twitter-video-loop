@@ -1,178 +1,443 @@
+/* Colours are those of X's dark theme, on the logo's background. */
 :root {
-  --x-blue: #1d9bf0;
-  --text-light: #ffffff;
-  --text-muted: #c7c7c7;
-  --bg-dark: #0b0f12;
-  --border-color: #1b1f23;
-  --github-bg: #ffffff;
-  --github-text: #000000;
+  --background: #06090a;
+  --surface: #16181c;
+  --border: #2f3336;
+  --text: #e7e9ea;
+  --muted: #8b9095;
+  --blue: #1d9bf0;
+  color-scheme: dark;
 }
 
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  user-select: none;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  background: var(--bg-dark);
-  color: var(--text-light);
+[hidden] {
+  display: none !important;
 }
 
-/* Popup container */
+body {
+  width: 360px;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 14px/20px system-ui, "Segoe UI", sans-serif;
+  user-select: none;
+}
 
-.popup {
-  width: 280px;
-  padding: 16px 18px 18px;
-  background: var(--bg-dark);
-  border-radius: 12px;
+main {
+  padding: 12px 16px 16px;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 /* Header */
 
-.popup-header {
+header {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-/* Big blue ↻ icon */
-
-.app-icon {
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--x-blue);
-  user-select: none;
-}
-
-/* App title and subtitle */
-
-.app-text h1 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-light);
-}
-
-.app-text p {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-/* Setting rows */
-
-.setting {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0 14px;
-  border-top: 1px solid var(--border-color);
-}
-
-.setting-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.setting-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-light);
-}
-
-.setting-subtitle {
-  font-size: 12px;
-  color: var(--text-muted);
-  max-width: 170px;
-}
-
-/* Toggle switches */
-
-.toggle {
-  position: relative;
-  display: inline-block;
-  width: 46px;
-  height: 24px;
-}
-
-.toggle input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
-  inset: 0;
-  cursor: pointer;
-  background-color: #2b2f33;
-  border-radius: 999px;
-  transition: background-color 0.18s ease;
-}
-
-.slider::before {
-  content: "";
-  position: absolute;
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  bottom: 3px;
-  background-color: #ffffff;
-  border-radius: 50%;
-  transition: transform 0.18s ease;
-}
-
-.toggle input:checked + .slider {
-  background-color: var(--x-blue);
-}
-
-.toggle input:checked + .slider::before {
-  transform: translateX(20px);
-}
-
-/* Footer / GitHub button */
-
-.popup-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 18px;
-}
-
-.github-button {
-  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background-color: var(--github-bg);
-  text-decoration: none;
-  color: var(--github-text);
-  font-size: 13px;
-  font-weight: 600;
-  transition: transform 0.08s ease, background-color 0.15s ease;
+  height: 32px;
+  margin-bottom: 8px;
 }
 
-.github-button:hover {
-  background-color: #e8e8e8;
-  transform: translateY(-1px);
+/* The icon has wide margins of its own: keep only the drawing. */
+.logo {
+  width: 24px;
+  height: 24px;
+  object-view-box: inset(17.5%);
 }
 
-.github-icon {
+h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-box: trim-both cap alphabetic;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -7px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Settings */
+
+.setting {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 -16px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.setting:hover {
+  background: var(--surface);
+}
+
+.info {
+  display: flex;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: default;
+}
+
+.info:hover {
+  color: var(--text);
+}
+
+.info svg {
   width: 16px;
   height: 16px;
-  display: block;
-  filter: invert(0%);
 }
 
-.github-label {
+.tip {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% - 4px);
+  left: 16px;
+  right: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.6);
+  font-size: 13px;
+  line-height: 18px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.info:hover + .tip,
+.info:focus-visible + .tip {
+  visibility: visible;
+}
+
+.setting input {
+  margin: 0 0 0 auto;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: #3e4144;
+  appearance: none;
+  cursor: pointer;
+}
+
+.setting input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ready .setting input,
+.ready .setting input::before {
+  transition: background 0.15s, translate 0.15s;
+}
+
+.setting input:checked {
+  background: var(--blue);
+}
+
+.setting input:checked::before {
+  translate: 16px;
+}
+
+/* Player, only there when the loop button is shown */
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 8px;
+  font-weight: 600;
+}
+
+/* The loop button as it looks in the player, only smaller. */
+.hint span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.hint span svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hint > svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 6px;
+  color: var(--blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.player {
+  position: relative;
+  height: 184px;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.scene {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+}
+
+.progress {
+  position: absolute;
+  z-index: 1;
+  inset: auto 12px 50px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.controls {
+  position: absolute;
+  z-index: 1;
+  inset: auto 4px 6px;
+  display: flex;
+  align-items: center;
+}
+
+.control {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 36px;
+}
+
+.control svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.controls.dragging {
+  cursor: grabbing;
+}
+
+/* Shows where the button lands when dropped. */
+.marker {
+  position: absolute;
+  z-index: 2;
+  top: -4px;
+  left: -1px;
+  width: 2px;
+  height: 44px;
+  background: #fff;
+}
+
+.gap {
+  flex: 1;
+}
+
+.time {
+  padding: 0 5px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.time span {
+  opacity: 0.55;
+}
+
+.loop {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+
+.loop::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px 1px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.18);
+  transition: background 0.15s, scale 0.15s, box-shadow 0.15s;
+}
+
+.loop:hover::before {
+  background: rgb(255 255 255 / 0.28);
+}
+
+.dragging .loop {
+  cursor: grabbing;
+  opacity: 0.6;
+}
+
+.dragging .loop::before {
+  background: rgb(70 74 82 / 0.95);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.5);
+  scale: 1.12;
+}
+
+.on .loop,
+.on .hint span {
+  color: var(--blue);
+}
+
+/* Links */
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+footer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+footer a:hover {
+  background: var(--surface);
+}
+
+footer svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Version history */
+
+#history {
+  display: flex;
+  flex-direction: column;
+  height: 420px;
+  padding-bottom: 0;
+}
+
+#releases {
+  flex: 1;
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+#releases section {
+  padding: 14px 0;
+}
+
+#releases section + section {
+  border-top: 1px solid var(--border);
+}
+
+#releases h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+#releases time {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+#releases ul {
+  margin: 0;
+  padding-left: 16px;
+  color: #b3b8bc;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+#releases li::marker {
+  color: var(--muted);
 }
