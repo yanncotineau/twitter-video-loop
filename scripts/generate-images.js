@@ -1,4 +1,5 @@
-// Regenerates docs/introduction.png. The players and icons come from the real
+// Regenerates docs/introduction.png, for the README and the Chrome Web Store
+// (1280x800). The players and icons come from the real
 // popup, the version and date from CHANGELOG.md.
 // Usage: cd scripts && npm install && npm run images
 import { fileURLToPath } from "node:url";
@@ -16,11 +17,10 @@ try {
   const content = await readPopup(page);
 
   await page.goto(new URL("introduction.html", import.meta.url).href);
-  await page.setViewport({ width: 1240, height: 700, deviceScaleFactor: 2 });
+  await page.setViewport({ width: 1280, height: 800 });
   await page.evaluate(fillPage, content);
 
-  const body = await page.$("body");
-  await body.screenshot({ path: `${root}docs/introduction.png` });
+  await page.screenshot({ path: `${root}docs/introduction.png` });
   console.log("docs/introduction.png updated");
 } finally {
   await browser.close();
@@ -32,9 +32,10 @@ async function readPopup(page) {
   await page.goto(`chrome-extension://${id}/popup/popup.html`);
   await page.waitForSelector("#releases section");
 
-  // Show the player as it is on X: no drag handle, no rounded corners.
+  // Show the player as it is on X: no drag handle, no rounded corners. The
+  // height gives it the shape of the video cards.
   await page.addStyleTag({
-    content: ".player { border-radius: 0 } .loop::before { display: none }",
+    content: ".player { height: 199px; border-radius: 0 } .loop::before { display: none }",
   });
   const player = await page.$(".player");
   const capture = async () =>

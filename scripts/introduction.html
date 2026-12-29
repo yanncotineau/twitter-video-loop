@@ -10,15 +10,17 @@
       }
       body {
         display: grid;
-        grid-template-columns: repeat(6, 88px) 480px;
+        grid-template-columns: repeat(6, 88px) 1fr;
         /* The first two rows are as tall as a video, and so are the last two. */
-        grid-template-rows: 166px 88px 166px 88px;
+        grid-template-rows: 1fr 104px 1fr 104px;
         gap: 16px;
-        width: max-content;
+        /* The size the Chrome Web Store asks for. */
+        width: 1280px;
+        height: 800px;
         padding: 32px;
         background: #06090a;
         color: #e7e9ea;
-        font: 15px/22px "Inter Variable", sans-serif;
+        font: 17px/25px "Inter Variable", sans-serif;
       }
       svg {
         display: block;
@@ -43,13 +45,13 @@
         justify-content: center;
       }
       h1 {
-        font-size: 28px;
+        font-size: 33px;
         line-height: 1;
         letter-spacing: -0.025em;
       }
       h2 {
-        font-size: 17px;
-        line-height: 22px;
+        font-size: 20px;
+        line-height: 26px;
         font-weight: 650;
         letter-spacing: -0.01em;
       }
@@ -59,7 +61,7 @@
 
       .intro {
         grid-column: span 4;
-        gap: 14px;
+        gap: 20px;
       }
       .title {
         display: flex;
@@ -67,21 +69,21 @@
         gap: 12px;
       }
       .title img {
-        width: 36px;
-        height: 36px;
+        width: 42px;
+        height: 42px;
         object-view-box: inset(17.5%);
         mix-blend-mode: lighten; /* hides the icon's dark square */
       }
 
       .version {
         grid-column: span 2;
-        gap: 9px;
+        gap: 12px;
         border: 0;
         background: #1d9bf0;
         color: #fff;
       }
       .version strong {
-        font-size: 34px;
+        font-size: 44px;
         line-height: 1;
         letter-spacing: -0.04em;
       }
@@ -185,17 +187,18 @@
         stroke: none;
       }
       .github p {
+        font-size: 15px;
         margin-left: auto;
       }
 
       .videos {
         display: grid;
         grid-area: 1 / 7 / 5 / 8;
+        grid-template-rows: 1fr 1fr;
         gap: 16px;
       }
       figure {
         position: relative;
-        height: 270px;
         overflow: hidden;
         border: 1px solid #343a3f;
         border-radius: 20px;
