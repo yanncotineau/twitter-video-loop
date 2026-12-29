@@ -20,7 +20,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for what changed in each version.
 
 ## Releases
 
-Every push to `main` publishes a GitHub release for the version in `manifest.json`, with its notes from the changelog. Nothing happens if that version is already released.
+Every push to `main` publishes a GitHub release for the version in `manifest.json`, with its notes from the changelog, and submits it to the Chrome Web Store for review. Nothing happens if that version was already sent.
 
 ## Regenerating the image above
 

@@ -1,5 +1,6 @@
 # Packages the extension. On main, also publishes a GitHub release for the
-# version in manifest.json, unless that version is already released.
+# version in manifest.json and submits it to the Chrome Web Store, unless that
+# was already done.
 name: Release
 
 on:
@@ -34,6 +35,7 @@ jobs:
             exit 1
           fi
           cat notes.md
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
           echo "zip=twitter-video-loop-$version.zip" >> "$GITHUB_OUTPUT"
 
@@ -55,3 +57,21 @@ jobs:
           else
             gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
           fi
+
+      - name: Check the Chrome Web Store access
+        if: github.ref != 'refs/heads/main'
+        env:
+          CWS_SERVICE_ACCOUNT_KEY: ${{ secrets.CWS_SERVICE_ACCOUNT_KEY }}
+        run: node scripts/publish-to-store.js
+
+      # Sends the zip of the release, so both always have the same code.
+      - name: Submit to the Chrome Web Store
+        if: github.ref == 'refs/heads/main'
+        env:
+          CWS_SERVICE_ACCOUNT_KEY: ${{ secrets.CWS_SERVICE_ACCOUNT_KEY }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          ZIP: ${{ steps.version.outputs.zip }}
+        run: |
+          gh release download "$TAG" --pattern "$ZIP" --clobber
+          node scripts/publish-to-store.js "$VERSION" "$ZIP"
